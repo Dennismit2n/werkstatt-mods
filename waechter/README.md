@@ -6,7 +6,7 @@ Drei Schutzregeln für Claude Code, die auch dann gelten, wenn Claude selbst arb
 
 - **Geschützte Datei**: `Write` auf eine bestehende Datei, deren Pfad auf `\.claude\launch.json` endet, wird verweigert, ebenso Shell-Befehle, die sie löschen, verschieben oder per Umleitung überschreiben (`rm`, `del`, `Remove-Item`, `mv`, `>` und ähnliche, auch hinter `xargs`, `-exec`, `sudo` oder in `-Command "…"`). Lesen bleibt frei, auch `grep -ri … launch.json`. Hintergrund: Die Datei ist die Server-Liste aller Sitzungen der Desktop-App; eine Sitzung hatte sie einmal überschrieben.
 - **Befehlslänge**: Bash- und PowerShell-Befehle über 7.500 Zeichen werden verweigert. Windows kappt eine Befehlszeile still bei etwa 8.000 Zeichen, lange Inhalte gehören erst in eine Datei.
-- **Agenten-Bremse**: höchstens 2 schwere Subagenten gleichzeitig und 4 insgesamt. Als leicht gelten Explore, Plan, claude-code-guide und statusline-setup. Starts laufen nacheinander durch die Prüfung, damit fünf gleichzeitige Starts nicht alle noch null laufende sehen. Hintergrund: ein PC mit 16 GB Arbeitsspeicher, den acht parallele Agenten eingefroren haben.
+- **Agenten-Bremse**: höchstens 2 schwere Subagenten gleichzeitig und 4 insgesamt. Als leicht gelten Explore, Plan, claude-code-guide und statusline-setup. Starts laufen nacheinander durch die Prüfung, damit fünf gleichzeitige Starts nicht alle noch null laufende sehen. Ein Agent gibt seinen Platz frei, sobald seine Runde endet, auch wenn er an einem Nutzungslimit oder einer Abo-Meldung stirbt (seit 0.3.1; vorher zählten solche Agenten eines Workflows bis eine Stunde nach ihrem Start weiter). Hintergrund: ein PC mit 16 GB Arbeitsspeicher, den acht parallele Agenten eingefroren haben.
 
 ## Bedienung
 
@@ -50,6 +50,6 @@ Zum Entwickeln aus einem Ordner: `claude --plugin-dir <Pfad zu waechter>`, oder 
 
 ## Prüfen
 
-`claude plugin validate <Ordner>` und `claude plugin test <Ordner>` (11 Tests).
+`claude plugin validate <Ordner>` und `claude plugin test <Ordner>` (14 Tests).
 
 Lizenz: MIT.

@@ -245,4 +245,17 @@ export const register: Register = (on, options) => {
 
     return next(e)
   }).catch(($, e, next) => next(e))
+
+  // Stirbt ein Agent an einem Fehler (5-Stunden-Limit, Abo-Meldung), kommt kein
+  // SubagentStop, sein Rundenende aber schon. Agenten eines Workflows stehen in
+  // keiner Liste; ohne das hier zählten sie bis eine Stunde nach dem Start weiter.
+  on('turn.complete', async ($, e, next) => {
+    const id = e.agentId
+    if (id !== undefined) {
+      startedHere.delete(id)
+      await update($, agents, list => list.filter(one => one.id !== id))
+    }
+
+    return next(e)
+  }).catch(($, e, next) => next(e))
 }

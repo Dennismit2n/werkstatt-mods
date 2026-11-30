@@ -1,6 +1,6 @@
 {
   "name": "waechter",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Schützt eine gemeinsame Datei (launch.json), stoppt zu lange Shell-Befehle, bremst parallele Agenten, wählt ihnen ein sparsames Modell und verkleinert Browser-Fotos",
   "author": {
     "name": "Dennis Ulmer",
